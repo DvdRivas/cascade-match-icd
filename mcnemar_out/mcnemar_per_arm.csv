@@ -1,0 +1,5 @@
+arm,icd_version,runs,n_eligible,mean_na,min_na,max_na,mean_emitted,min_emitted,max_emitted,mean_correct,min_correct,max_correct,coverage_pct,coverage_sd_pct,selective_pct,selective_sd_pct,end_to_end_pct,end_to_end_sd_pct,pooled_coverage_pct,pooled_selective_pct,pooled_end_to_end_pct,abstention_pct
+baseline_icd10,10,10,255,1.0,0,3,254.0,252,255,201.3,196,209,99.61,0.45,79.26,2.01,78.94,1.81,99.61,79.25,78.94,0.39
+baseline_icd11,11,10,255,126.4,5,220,128.6,35,250,79.3,33,139,50.43,40.82,75.25,18.73,31.1,18.61,50.43,61.66,31.1,49.57
+cascade_icd10,10,10,255,43.3,42,44,211.7,211,213,189.6,188,191,83.02,0.26,89.56,0.5,74.35,0.33,83.02,89.56,74.35,16.98
+cascade_icd11,11,10,255,30.1,29,31,224.9,224,226,217.5,217,219,88.2,0.22,96.71,0.23,85.29,0.28,88.2,96.71,85.29,11.8

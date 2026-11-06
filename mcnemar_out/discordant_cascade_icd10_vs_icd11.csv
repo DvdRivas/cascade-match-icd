@@ -1,0 +1,71 @@
+filename,diagnosis_en,cascade_icd10_code,cascade_icd11_code,cascade_icd10_consistency,cascade_icd11_consistency,coverage_cascade_icd10,coverage_cascade_icd11,coverage_cascade_icd10_status,coverage_cascade_icd11_status,coverage_diff,end_to_end_cascade_icd10,end_to_end_cascade_icd11,end_to_end_cascade_icd10_status,end_to_end_cascade_icd11_status,end_to_end_diff
+102-NEJMcpc2103460.pdf,Cerebral amyloid angiopathy-related inflammation,I68,NA,yes,no,1,0,emitted,NA,-1,1,0,correct,wrong,-1
+112-NEJMcpc2107345.pdf,Acute human immunodeficiency virus type 1 (HIV-1) infection,B23,NA,yes,no,1,0,emitted,NA,-1,1,0,correct,wrong,-1
+115-NEJMicm2013175.pdf,Gastrogastric intussusception in Peutz-Jeghers syndrome,K56,NA,yes,no,1,0,emitted,NA,-1,1,0,correct,wrong,-1
+124-NEJMcpc1909626.pdf,Risk of acquiring HIV infection in an adolescent (evaluation for pre-exposure prophylaxis),NA,QC90,no,yes,0,1,NA,emitted,1,0,1,wrong,correct,1
+125-NEJMicm2104358.pdf,Amoxicillin-induced rash in Epstein-Barr virus infectious mononucleosis,B27,NA,no,no,1,0,emitted,NA,-1,0,0,wrong,wrong,0
+129-NEJMicm2032962.pdf,Ocular thelaziasis due to Thelazia callipaeda,B83,NA,yes,no,1,0,emitted,NA,-1,1,0,correct,wrong,-1
+131-NEJMicm2101873.pdf,Symblepharon in idiopathic linear IgA bullous dermatosis with ocular involvement,NA,EB42,no,yes,0,1,NA,emitted,1,0,1,wrong,correct,1
+138-NEJMicm2104629.pdf,Cerebral abscesses due to Nocardia farcinica in multiple myeloma,A43,NA,no,no,1,0,emitted,NA,-1,0,0,wrong,wrong,0
+149-NEJMcps2108885.pdf,Bartonella henselae endocarditis with cryoglobulinemic vasculitis and associated glomerulonephritis,NA,4A44,no,no,0,1,NA,emitted,1,0,0,wrong,wrong,0
+153-NEJMcpc2107356.pdf,Pneumocystis jirovecii pneumonia in the setting of immunosuppression for sarcoidosis,B20,CA40,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+154-NEJMicm2109500.pdf,Grade 4 hypertensive retinopathy in malignant hypertension with acute kidney injury,I12,9B71,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+155-NEJMicm2107766.pdf,Primary gingival melanoma of the oral cavity,C03,NA,yes,no,1,0,emitted,NA,-1,1,0,correct,wrong,-1
+158-NEJMcpc2107357.pdf,Cutaneous Erysipelothrix rhusiopathiae infection from contact with deer hide,A46,1B96,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+168-NEJMicm2031597.pdf,Midbrain germinoma with light-near pupillary dissociation,NA,9B02,no,no,0,1,NA,emitted,1,0,0,wrong,wrong,0
+169-NEJMicm2111130.pdf,Minocycline-induced hyperpigmentation type III,L81,NA,yes,no,1,0,emitted,NA,-1,1,0,correct,wrong,-1
+170-NEJMcpc2107355.pdf,Fat embolism syndrome after liposuction with respiratory failure and cerebral injury,J96,NF0A,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+171-NEJMicm2111669.pdf,Carcinoma en cuirasse due to cutaneous metastasis of breast cancer,NA,2E08,no,yes,0,1,NA,emitted,1,0,1,wrong,correct,1
+175-NEJMcps2114818.pdf,Human herpesvirus 6 (HHV-6) encephalitis after CAR-T therapy for diffuse large B-cell lymphoma,NA,1C80,no,yes,0,1,NA,emitted,1,0,1,wrong,correct,1
+177-NEJMcpc2115844.pdf,Anti-IgLON5 antibody-associated neurological disorder with REM sleep behavior disorder and motor neuron syndrome,NA,7B01,no,yes,0,1,NA,emitted,1,0,1,wrong,correct,1
+178-NEJMicm2112703.pdf,Invasive vulvar squamous cell carcinoma associated with human papillomavirus,NA,2C70,no,yes,0,1,NA,emitted,1,0,1,wrong,correct,1
+179-NEJMicm2113099.pdf,Cutaneous and mucosal hyperpigmentation due to vitamin B12 deficiency secondary to autoimmune gastritis,NA,DA42,no,yes,0,1,NA,emitted,1,0,1,wrong,correct,1
+181-NEJMicm2104225.pdf,Pulmonary artery aneurysm with acute dissection in idiopathic pulmonary arterial hypertension,I28,BB01,yes,no,1,1,emitted,emitted,0,1,0,correct,wrong,-1
+183-NEJMicm2101673.pdf,Spur cell hemolytic anemia in advanced alcoholic cirrhosis,D59,NA,yes,no,1,0,emitted,NA,-1,1,0,correct,wrong,-1
+188-NEJMcps2111163.pdf,Secondary hemophagocytic lymphohistiocytosis due to COVID-19,D76,3B62,yes,no,1,1,emitted,emitted,0,1,0,correct,wrong,-1
+189-NEJMicm2113300.pdf,Disseminated molluscum contagiosum in HIV infection with advanced immunodeficiency,B08,NA,yes,no,1,0,emitted,NA,-1,1,0,correct,wrong,-1
+190-NEJMcpc2107349.pdf,Neurosyphilis with bilateral sensorineural hearing loss and uveitis,A50,1A62,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+193-NEJMicm2114692.pdf,Bilateral Page kidney due to extrinsic subcapsular compression secondary to mucinous rectal adenocarcinoma,NA,2B92,no,no,0,1,NA,emitted,1,0,0,wrong,wrong,0
+195-NEJMcpc2115848.pdf,Immune checkpoint inhibitor (pembrolizumab)-induced diabetes mellitus in metastatic melanoma,NA,5A13,no,yes,0,1,NA,emitted,1,0,1,wrong,correct,1
+199-NEJMicm2113492.pdf,Isolated persistent left superior vena cava discovered incidentally during hemodialysis catheter placement,Q26,NA,yes,no,1,0,emitted,NA,-1,1,0,correct,wrong,-1
+200-NEJMicm2113457.pdf,Primary hypertrophic osteoarthropathy (pachydermoperiostosis),L62,FB86,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2201237.pdf,Intentional guanfacine overdose,X63,NA,yes,no,1,0,emitted,NA,-1,1,0,correct,wrong,-1
+NEJMcpc2201243.pdf,Neonatal hypoglycemia due to a biologically active teratoma and the Sotos syndrome,E16,KB60,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2211357.pdf,Disseminated Mycobacterium tuberculosis infection,A16,NA,no,no,1,0,emitted,NA,-1,0,0,wrong,wrong,0
+NEJMcpc2211363.pdf,"Hepatic adenoma, inflammatory type, with ischemic necrosis and hemorrhage",NA,2E92,no,yes,0,1,NA,emitted,1,0,1,wrong,correct,1
+NEJMcpc2211365.pdf,Functional seizures (functional neurologic disorder),NA,6B60,no,yes,0,1,NA,emitted,1,0,1,wrong,correct,1
+NEJMcpc2211368.pdf,Paraneoplastic vasculitis of the central nervous system associated with primary lung adenocarcinoma,NA,8E4A,no,yes,0,1,NA,emitted,1,0,1,wrong,correct,1
+NEJMcpc2211422.pdf,Juvenile granulosa-cell tumor of the ovary,NA,2C73,no,yes,0,1,NA,emitted,1,0,1,wrong,correct,1
+NEJMcpc2300898.pdf,Kounis syndrome due to piperacillin-tazobactam hypersensitivity,M31,NA,no,no,1,0,emitted,NA,-1,0,0,wrong,wrong,0
+NEJMcpc2300907.pdf,Noncirrhotic hyperammonemia after Roux-en-Y gastric bypass,NA,QB6Y,no,no,0,1,NA,emitted,1,0,0,wrong,wrong,0
+NEJMcpc2300974.pdf,BRAF-MEK inhibitor-related toxic effects (severe pyrexia syndrome),T88,NE60,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2301032.pdf,Cronkhite-Canada syndrome,D12,LD27,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2312727.pdf,Euglycemic diabetic ketoacidosis due to SGLT2 inhibitor,NA,5A22,no,yes,0,1,NA,emitted,1,0,1,wrong,correct,1
+NEJMcpc2312733.pdf,Stiff-person syndrome associated with glutamic acid decarboxylase 65 autoantibodies,NA,MA14,no,no,0,1,NA,emitted,1,0,0,wrong,wrong,0
+NEJMcpc2312740.pdf,Myeloperoxidase antineutrophil cytoplasmic antibody-associated vasculitis,M05,4A44,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2402496.pdf,Brain abscess due to Listeria monocytogenes infection,NA,1D03,no,yes,0,1,NA,emitted,1,0,1,wrong,correct,1
+NEJMcpc2402499.pdf,Trichobezoar with duodenal extension (Rapunzel syndrome),NA,ND73,no,yes,0,1,NA,emitted,1,0,1,wrong,correct,1
+NEJMcpc2402500.pdf,Psychotic disorder due to a general medical condition (postictal psychosis),F10,NA,no,no,1,0,emitted,NA,-1,0,0,wrong,wrong,0
+NEJMcpc2412511.pdf,Posterior reversible encephalopathy syndrome due to sickle cell disease,G92,NA,no,no,1,0,emitted,NA,-1,0,0,wrong,wrong,0
+NEJMcpc2412514.pdf,Eosinophilic meningitis due to Angiostrongylus cantonensis,NA,1F60,no,yes,0,1,NA,emitted,1,0,1,wrong,correct,1
+NEJMcpc2412515.pdf,Metastatic small cell lung carcinoma with myelophthisis,NA,2C25,no,yes,0,1,NA,emitted,1,0,1,wrong,correct,1
+NEJMcpc2412521.pdf,Reninoma,NA,2F98&XA6KU8,no,yes,0,1,NA,emitted,1,0,1,wrong,correct,1
+NEJMcpc2412527.pdf,Staphylococcus aureus carotid artery pseudoaneurysm; atypical lipomatous tumor of the thigh,S15,BD51,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2412528.pdf,Powassan virus encephalitis,NA,1C80,no,yes,0,1,NA,emitted,1,0,1,wrong,correct,1
+NEJMcpc2412533.pdf,Disseminated bartonellosis due to Bartonella henselae,A44,NA,no,no,1,0,emitted,NA,-1,0,0,wrong,wrong,0
+NEJMcpc2412535.pdf,Severe aortic stenosis,Q25,BB70,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2412536.pdf,Disseminated Mycobacterium tuberculosis infection with advanced HIV coinfection,A16,1C60,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2513534.pdf,Primary diffuse meningeal melanomatosis,NA,2A01,no,yes,0,1,NA,emitted,1,0,1,wrong,correct,1
+NEJMcpc2513535.pdf,Jejunal variceal bleeding secondary to noncirrhotic portal hypertension,K76,NA,yes,no,1,0,emitted,NA,-1,1,0,correct,wrong,-1
+NEJMcpc2517891.pdf,Diabetic lumbosacral radiculoplexus neuropathy (diabetic amyotrophy),G59,8B92,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMicm2405496.pdf,Cytomegalovirus retinitis in a patient with HIV and immune reconstitution inflammatory syndrome,D89,9B72,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMicm2408911.pdf,Coronary-subclavian steal syndrome after coronary artery bypass grafting,NA,8B22,no,yes,0,1,NA,emitted,1,0,1,wrong,correct,1
+NEJMicm2410678.pdf,Livedo racemosa due to tumor embolism (metastatic breast cancer),L95,2C6Z&XS9R,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMicm2411990.pdf,Sezary syndrome,NA,2B02,no,yes,0,1,NA,emitted,1,0,1,wrong,correct,1
+NEJMicm2412956.pdf,Emphysematous vertebral osteomyelitis due to ESBL-producing Klebsiella pneumoniae,M46,NA,yes,no,1,0,emitted,NA,-1,1,0,correct,wrong,-1
+NEJMicm2500300.pdf,Boerhaave syndrome (spontaneous esophageal rupture),NA,DA20,no,yes,0,1,NA,emitted,1,0,1,wrong,correct,1
+NEJMicm2501158.pdf,Acrometastasis in metastatic squamous cell lung cancer,NA,2D70,no,yes,0,1,NA,emitted,1,0,1,wrong,correct,1
+NEJMicm2502014.pdf,Herpes simplex virus esophagitis in an immunocompetent patient,NA,DA24,no,yes,0,1,NA,emitted,1,0,1,wrong,correct,1
+NEJMicm2514525.pdf,Pneumocystis jirovecii pneumonia in advanced HIV infection,B20,CA40,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMicm2516602.pdf,Bronchial anthracosis from prolonged biomass smoke and environmental dust exposure,NA,CA60,no,yes,0,1,NA,emitted,1,0,1,wrong,correct,1
+NEJMicm2603369.pdf,Urethral condyloma acuminatum due to human papillomavirus type 11 in an immunocompromised patient,NA,1A95,no,yes,0,1,NA,emitted,1,0,1,wrong,correct,1

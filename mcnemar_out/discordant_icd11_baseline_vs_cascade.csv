@@ -1,0 +1,121 @@
+filename,diagnosis_en,baseline_icd11_code,cascade_icd11_code,baseline_icd11_consistency,cascade_icd11_consistency,coverage_baseline_icd11,coverage_cascade_icd11,coverage_baseline_icd11_status,coverage_cascade_icd11_status,coverage_diff,end_to_end_baseline_icd11,end_to_end_cascade_icd11,end_to_end_baseline_icd11_status,end_to_end_cascade_icd11_status,end_to_end_diff
+101-NEJMicm2033219.pdf,Acute febrile neutrophilic dermatosis (Sweet syndrome),EB21.0,EB20,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+102-NEJMcpc2103460.pdf,Cerebral amyloid angiopathy-related inflammation,8B22.3,NA,no,no,1,0,emitted,NA,-1,0,0,wrong,wrong,0
+105-NEJMicm2033023.pdf,Polymastia (accessory axillary breast tissue),LB70.0,LB62,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+109-NEJMicm2035551.pdf,Pneumococcal empyema due to Streptococcus pneumoniae,CA42,CA44,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+110-NEJMicm2101473.pdf,Copper deficiency with dysplastic hematopoiesis,3A01.3,5B5K,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+112-NEJMcpc2107345.pdf,Acute human immunodeficiency virus type 1 (HIV-1) infection,1C62.0,NA,yes,no,1,0,emitted,NA,-1,1,0,correct,wrong,-1
+114-NEJMicm2033082.pdf,Malignant peripheral nerve sheath tumor in neurofibromatosis type 1,2B5A.Z,2A02,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+115-NEJMicm2013175.pdf,Gastrogastric intussusception in Peutz-Jeghers syndrome,DA91.1,NA,no,no,1,0,emitted,NA,-1,0,0,wrong,wrong,0
+118-NEJMicm2101602.pdf,Endogenous endophthalmitis and systemic abscesses due to hypervirulent Klebsiella pneumoniae (serotype K1),9A78.0,9B72,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+119-NEJMicm2102632.pdf,Abdominopelvic actinomycosis due to Actinomyces israelii associated with an intrauterine device,1C1E.Z,1C10,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+124-NEJMcpc1909626.pdf,Risk of acquiring HIV infection in an adolescent (evaluation for pre-exposure prophylaxis),NA,QC90,no,yes,0,1,NA,emitted,1,0,1,wrong,correct,1
+125-NEJMicm2104358.pdf,Amoxicillin-induced rash in Epstein-Barr virus infectious mononucleosis,EH60,NA,yes,no,1,0,emitted,NA,-1,1,0,correct,wrong,-1
+126-NEJMicm2109363.pdf,Placenta increta (placenta accreta spectrum),JA43.1,JA8A,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+129-NEJMicm2032962.pdf,Ocular thelaziasis due to Thelazia callipaeda,1F6D.Z,NA,no,no,1,0,emitted,NA,-1,0,0,wrong,wrong,0
+131-NEJMicm2101873.pdf,Symblepharon in idiopathic linear IgA bullous dermatosis with ocular involvement,EB41,EB42,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+136-NEJMcps2100980.pdf,Lemierre syndrome with emphysematous clavicular osteomyelitis due to Fusobacterium necrophorum,1B74,1C4Y,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+137-NEJMicm2106984.pdf,Pearly penile papules (normal anatomical variant),EK90.Y,NA,no,no,1,0,emitted,NA,-1,0,0,wrong,wrong,0
+138-NEJMicm2104629.pdf,Cerebral abscesses due to Nocardia farcinica in multiple myeloma,1C1F,NA,no,no,1,0,emitted,NA,-1,0,0,wrong,wrong,0
+139-NEJMicm2103503.pdf,Skeletal fluorosis due to chronic fluoride exposure in drinking water,FB83.0,FB80,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+141-NEJMicm2110702.pdf,Testicular torsion with testicular infarction,GB06,GB01,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+142-NEJMcpc2107351.pdf,Primary hyperparathyroidism with mandibular brown tumor due to parathyroid adenoma,5A50.0,5A51,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+143-NEJMicm2108779.pdf,Emphysematous hepatitis due to extended-spectrum beta-lactamase-producing Klebsiella pneumoniae,DB96.0,MG50,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+145-NEJMicm2109090.pdf,Disseminated cryptococcosis with meningitis in a kidney transplant recipient,1F23.1,1F27,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+146-NEJMicm2108193.pdf,Esophageal achalasia in a child,DA22.0,DA21,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+152-NEJMicm2108561.pdf,Yellow sac spider bite (Cheiracanthium sp.),NE61,PA78&XE75L,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+153-NEJMcpc2107356.pdf,Pneumocystis jirovecii pneumonia in the setting of immunosuppression for sarcoidosis,1F27.0,CA40,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+155-NEJMicm2107766.pdf,Primary gingival melanoma of the oral cavity,2C20.Z,NA,no,no,1,0,emitted,NA,-1,0,0,wrong,wrong,0
+157-NEJMicm2108327.pdf,Pyostomatitis vegetans in Crohn disease,DA01.Y,NA,yes,no,1,0,emitted,NA,-1,1,0,correct,wrong,-1
+158-NEJMcpc2107357.pdf,Cutaneous Erysipelothrix rhusiopathiae infection from contact with deer hide,1B9Z,1B96,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+168-NEJMicm2031597.pdf,Midbrain germinoma with light-near pupillary dissociation,2A00.3,9B02,yes,no,1,1,emitted,emitted,0,1,0,correct,wrong,-1
+169-NEJMicm2111130.pdf,Minocycline-induced hyperpigmentation type III,ED60.Y,NA,yes,no,1,0,emitted,NA,-1,1,0,correct,wrong,-1
+170-NEJMcpc2107355.pdf,Fat embolism syndrome after liposuction with respiratory failure and cerebral injury,NF04,NF0A,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+171-NEJMicm2111669.pdf,Carcinoma en cuirasse due to cutaneous metastasis of breast cancer,2D40.Z,2E08,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+175-NEJMcps2114818.pdf,Human herpesvirus 6 (HHV-6) encephalitis after CAR-T therapy for diffuse large B-cell lymphoma,1C85,1C80,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+176-NEJMicm2112627.pdf,Free-floating iris pigment epithelial cyst in the vitreous,9B66.Z,NA,no,no,1,0,emitted,NA,-1,0,0,wrong,wrong,0
+177-NEJMcpc2115844.pdf,Anti-IgLON5 antibody-associated neurological disorder with REM sleep behavior disorder and motor neuron syndrome,8E4A.Z,7B01,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+178-NEJMicm2112703.pdf,Invasive vulvar squamous cell carcinoma associated with human papillomavirus,2C72.Z,2C70,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+179-NEJMicm2113099.pdf,Cutaneous and mucosal hyperpigmentation due to vitamin B12 deficiency secondary to autoimmune gastritis,3A01.1,DA42,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+180-NEJMicm2034535.pdf,Lisfranc injury with tarsometatarsal fracture-dislocation,NC93.2,ND14,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+182-NEJMcpc2115847.pdf,"VEXAS syndrome (vacuoles, E1 enzyme, X-linked, autoinflammatory, somatic) due to somatic UBA1 mutation",NA,4A60,no,yes,0,1,NA,emitted,1,0,1,wrong,correct,1
+183-NEJMicm2101673.pdf,Spur cell hemolytic anemia in advanced alcoholic cirrhosis,3A2Z,NA,no,no,1,0,emitted,NA,-1,0,0,wrong,wrong,0
+187-NEJMicm2113033.pdf,Orbital necrotizing fasciitis due to group A Streptococcus,1B70.Z,1B71,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+189-NEJMicm2113300.pdf,Disseminated molluscum contagiosum in HIV infection with advanced immunodeficiency,1E76,NA,yes,no,1,0,emitted,NA,-1,1,0,correct,wrong,-1
+193-NEJMicm2114692.pdf,Bilateral Page kidney due to extrinsic subcapsular compression secondary to mucinous rectal adenocarcinoma,NA,2B92,no,no,0,1,NA,emitted,1,0,0,wrong,wrong,0
+195-NEJMcpc2115848.pdf,Immune checkpoint inhibitor (pembrolizumab)-induced diabetes mellitus in metastatic melanoma,5A907,5A13,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+196-NEJMicm2111951.pdf,Plastic bronchitis with fibrinous bronchial casts,CA20.Z,CA42,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+197-NEJMicm2107066.pdf,Lymphatic plastic bronchitis due to thoracic duct occlusion,CA20.Z,CA42,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+198-NEJMcps2113517.pdf,Gitelman syndrome due to homozygous SLC12A3 variant in an adolescent with anorexia nervosa,GB90.4,5C64,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+199-NEJMicm2113492.pdf,Isolated persistent left superior vena cava discovered incidentally during hemodialysis catheter placement,LA8B.Z,NA,no,no,1,0,emitted,NA,-1,0,0,wrong,wrong,0
+NEJMcpc2201237.pdf,Intentional guanfacine overdose,NE60,NA,no,no,1,0,emitted,NA,-1,0,0,wrong,wrong,0
+NEJMcpc2211357.pdf,Disseminated Mycobacterium tuberculosis infection,1B12.0,NA,no,no,1,0,emitted,NA,-1,0,0,wrong,wrong,0
+NEJMcpc2211364.pdf,Human granulocytic anaplasmosis,1C33,NA,no,no,1,0,emitted,NA,-1,0,0,wrong,wrong,0
+NEJMcpc2211368.pdf,Paraneoplastic vasculitis of the central nervous system associated with primary lung adenocarcinoma,4A44.Z,8E4A,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2211369.pdf,Disseminated cutaneous mucormycosis,1F29.3,1F2C,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2211375.pdf,Hypocalcemic myopathy due to hypoparathyroidism,8C7Z,5A50,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2211516.pdf,Dapsone-induced methemoglobinemia,3A5Z,3A93,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2300896.pdf,Factitious disorder,6D50.Z,6D5Z,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2300897.pdf,Erdheim-Chester disease,2B31.3,XH1VJ3,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2300907.pdf,Noncirrhotic hyperammonemia after Roux-en-Y gastric bypass,5C50.Z,QB6Y,yes,no,1,1,emitted,emitted,0,1,0,correct,wrong,-1
+NEJMcpc2301032.pdf,Cronkhite-Canada syndrome,NA,LD27,no,yes,0,1,NA,emitted,1,0,1,wrong,correct,1
+NEJMcpc2309500.pdf,Sweet's syndrome,EB21.0,EB20,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2309726.pdf,"Nutritional optic neuropathy due to multiple nutritional deficiencies including vitamin A, copper and zinc",9C40.Z,8D40,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2312728.pdf,Thyrotoxic periodic paralysis associated with Graves' disease,8C71.Z,8C74,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2312735.pdf,Postpartum obsessive-compulsive disorder,6B20.Z,6E64,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2402485.pdf,24-Hydroxylase deficiency due to a homozygous CYP24A1 variant,5C64.2,NA,yes,no,1,0,emitted,NA,-1,1,0,correct,wrong,-1
+NEJMcpc2402486.pdf,Rosai-Dorfman-Destombes disease,2B31.1,EK92,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2402487.pdf,Intralobar bronchopulmonary sequestration,LA74.0,LA75,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2402493.pdf,Icteric leptospirosis,1C1C.Z,1B91,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2402496.pdf,Brain abscess due to Listeria monocytogenes infection,1D01,1D03,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2402499.pdf,Trichobezoar with duodenal extension (Rapunzel syndrome),NA,ND73,no,yes,0,1,NA,emitted,1,0,1,wrong,correct,1
+NEJMcpc2402500.pdf,Psychotic disorder due to a general medical condition (postictal psychosis),6E61.Z,NA,no,no,1,0,emitted,NA,-1,0,0,wrong,wrong,0
+NEJMcpc2402504.pdf,Cryptococcus neoformans meningoencephalitis,1F23.0,1F27,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2412510.pdf,Donor-derived disseminated strongyloidiasis,1F6A,1F6B,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2412511.pdf,Posterior reversible encephalopathy syndrome due to sickle cell disease,8D80,NA,no,no,1,0,emitted,NA,-1,0,0,wrong,wrong,0
+NEJMcpc2412514.pdf,Eosinophilic meningitis due to Angiostrongylus cantonensis,1F66.0,1F60,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2412517.pdf,Phospholipase A2 receptor (PLA2R)-associated membranous nephropathy,GB41.2,NA,yes,no,1,0,emitted,NA,-1,1,0,correct,wrong,-1
+NEJMcpc2412520.pdf,Extranodal marginal zone lymphoma,2A81.0,2A85,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2412521.pdf,Reninoma,2F35.Y,2F98&XA6KU8,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2412525.pdf,Multifocal pyogenic liver abscess due to Escherichia coli,DB96.0,DB90,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2412526.pdf,Hantavirus cardiopulmonary syndrome,1D61.1,1D62,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2412527.pdf,Staphylococcus aureus carotid artery pseudoaneurysm; atypical lipomatous tumor of the thigh,BD53.0,BD51,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2412528.pdf,Powassan virus encephalitis,1C85,1C80,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2412533.pdf,Disseminated bartonellosis due to Bartonella henselae,1C12,NA,no,no,1,0,emitted,NA,-1,0,0,wrong,wrong,0
+NEJMcpc2412536.pdf,Disseminated Mycobacterium tuberculosis infection with advanced HIV coinfection,1B12.0,1C60,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2513534.pdf,Primary diffuse meningeal melanomatosis,2A02.3,2A01,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2513535.pdf,Jejunal variceal bleeding secondary to noncirrhotic portal hypertension,DB99.1,NA,no,no,1,0,emitted,NA,-1,0,0,wrong,wrong,0
+NEJMcpc2513545.pdf,Periprosthetic joint infection due to Mycobacterium bovis BCG,FB81.3,NA,no,no,1,0,emitted,NA,-1,0,0,wrong,wrong,0
+NEJMcpc2517867.pdf,Pure red cell aplasia due to parvovirus B19 infection after heart transplantation,3A70.1,3A61,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMcpc2517891.pdf,Diabetic lumbosacral radiculoplexus neuropathy (diabetic amyotrophy),8C03.0,8B92,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMicm2405496.pdf,Cytomegalovirus retinitis in a patient with HIV and immune reconstitution inflammatory syndrome,1D82.1,9B72,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMicm2407298.pdf,Exogenous lipoid pneumonia due to oil aspiration,CA81.1,CA71,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMicm2408911.pdf,Coronary-subclavian steal syndrome after coronary artery bypass grafting,8B21.1,8B22,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMicm2410115.pdf,Oral hairy leukoplakia due to Epstein-Barr virus reactivation,1D81,DA01,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMicm2410226.pdf,Generalized argyria of unidentified origin,EL62,ED6Y,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMicm2410678.pdf,Livedo racemosa due to tumor embolism (metastatic breast cancer),EF40,2C6Z&XS9R,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMicm2412464.pdf,Vaginal varix in pregnancy,JA65.3,JA61,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMicm2412622.pdf,Pleural paragonimiasis due to Paragonimus mexicanus,1F023,1F85,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMicm2412956.pdf,Emphysematous vertebral osteomyelitis due to ESBL-producing Klebsiella pneumoniae,FB84.3,NA,no,no,1,0,emitted,NA,-1,0,0,wrong,wrong,0
+NEJMicm2415077.pdf,Central nervous system tuberculomas in miliary tuberculosis,1B005,1B11,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMicm2415320.pdf,Torsion of a mature cystic teratoma of the ovary,GA15.2,GA18,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMicm2415348.pdf,Neonatal lupus due to transplacental maternal anti-Ro/La antibodies,4A40.0,KA07,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMicm2500300.pdf,Boerhaave syndrome (spontaneous esophageal rupture),DA25.1,DA20,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMicm2500535.pdf,Incarcerated femoral hernia,DD51.1,DD52,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMicm2501158.pdf,Acrometastasis in metastatic squamous cell lung cancer,2D40.Z,2D70,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMicm2502014.pdf,Herpes simplex virus esophagitis in an immunocompetent patient,1F00.1,DA24,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMicm2502616.pdf,Stercoral colitis due to chronic fecal impaction,DA91.Z,NA,no,no,1,0,emitted,NA,-1,0,0,wrong,wrong,0
+NEJMicm2502742.pdf,Ocular gnathostomiasis due to Gnathostoma spinigerum,1F6B,1F67,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMicm2503203.pdf,Subcutaneous panniculitis-like T-cell lymphoma,2A90.4,2B00,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMicm2503312.pdf,Radiation pneumonitis after breast cancer treatment,CB00.1,CA82,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMicm2509457.pdf,Majocchi granuloma due to Trichophyton tonsurans,1F28.Z,NA,yes,no,1,0,emitted,NA,-1,1,0,correct,wrong,-1
+NEJMicm2509906.pdf,Erythema infectiosum (fifth disease) due to parvovirus B19,1F00.3,1F04,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMicm2510742.pdf,Spironolactone-induced gynecomastia,GB23,NA,no,no,1,0,emitted,NA,-1,0,0,wrong,wrong,0
+NEJMicm2511883.pdf,Pulmonary mucormycosis due to Rhizomucor pusillus in a patient with acute myeloid leukemia,1F29.1,1F2C,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMicm2512228.pdf,Floppy eyelid syndrome associated with obstructive sleep apnea,9A06.7,7A41,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMicm2513302.pdf,Merkel cell carcinoma,2C33,2C34,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMicm2514525.pdf,Pneumocystis jirovecii pneumonia in advanced HIV infection,1F27.0,CA40,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMicm2514897.pdf,Primary hepatic angiosarcoma,2C12.Y,2B56,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMicm2517901.pdf,Erythema multiforme associated with herpes simplex virus type 1 infection,EB11,EB12,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMicm2600078.pdf,Chromoblastomycosis due to Fonsecaea species,1F2D.0,1F24,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
+NEJMicm2600585.pdf,Dysphagia lusoria due to an aberrant right subclavian artery,LA8A.0,LA8Y,no,yes,1,1,emitted,emitted,0,0,1,wrong,correct,1
