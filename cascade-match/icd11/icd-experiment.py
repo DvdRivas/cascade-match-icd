@@ -50,13 +50,12 @@ urllib3.disable_warnings(urllib3.exceptions.InsecureRequestWarning)
 # ─────────────────────────────────────────────────────────────────────────────
 
 MODEL_NAME = "medgemma-27b-it"
-LMS_HOST = os.environ.get("LMS_HOST", "10.8.0.45:1234")
+LMS_HOST = os.environ.get("LMS_HOST", "localhost:1234")
 
 WHO_CLIENT_ID = os.environ.get(
-    "WHO_CLIENT_ID",
-    "00da56ea-0fe1-465e-b830-61cb0add2173_2741cb3a-0cd6-4977-af95-6258be8bd99a")
+    "WHO_CLIENT_ID", "")
 WHO_CLIENT_SECRET = os.environ.get(
-    "WHO_CLIENT_SECRET", "h1MrlyMGBnGt7Q6kAnSpq8/1s18FkkzPboT7MIaim7o=")
+    "WHO_CLIENT_SECRET", "")
 
 # temperature=0 is greedy decoding: the argmax token is taken and the random
 # generator is never consulted. Pinned here rather than inherited from the LM

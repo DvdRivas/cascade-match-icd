@@ -65,10 +65,9 @@ SKIP_CONSISTENCY = False   # True = reverse lookup only, no evaluation
 GROUND_TRUTH_PATH: str | None = None   # located automatically when None
 
 WHO_CLIENT_ID = os.environ.get(
-    "WHO_CLIENT_ID",
-    "00da56ea-0fe1-465e-b830-61cb0add2173_2741cb3a-0cd6-4977-af95-6258be8bd99a")
+    "WHO_CLIENT_ID", "")
 WHO_CLIENT_SECRET = os.environ.get(
-    "WHO_CLIENT_SECRET", "h1MrlyMGBnGt7Q6kAnSpq8/1s18FkkzPboT7MIaim7o=")
+    "WHO_CLIENT_SECRET", "")
 
 SCRIPT_DIR = Path(__file__).resolve().parent
 LOG_PATH = SCRIPT_DIR / "lookup-runs.log"     # separate from the experiment log

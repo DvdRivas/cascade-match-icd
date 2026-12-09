@@ -1,0 +1,41 @@
+{
+  "cascade-match": {
+    "model": "medgemma-27b-it",
+    "quantization": "Q4_K_XL",
+    "runtime": "LM Studio (lmstudio Python SDK)",
+    "host": "environment variable LMS_HOST (default localhost:1234)",
+    "temperature": 0.0,
+    "seed": 42,
+    "seed_note": "passed when the model is loaded",
+    "concurrent_cases": 20,
+    "runs_per_classification": 10,
+    "orphanet_fuzzy_threshold": "rapidfuzz token_sort_ratio >= 85, then LLM validation",
+    "icd10_catalogue_candidates": 10,
+    "icd11_who_search_candidates": 5,
+    "prompts": [
+      "prompts/disease_identification.md",
+      "prompts/semantic_matching.md",
+      "prompts/disambiguation.md"
+    ],
+    "caches": "disease_cache and lookup_cache keyed by normalized diagnosis_en, emptied at the start of each run; chapter_cache.json persists but only fills chapter and hierarchy columns",
+    "run_date": "2026-11-03"
+  },
+  "baseline-claude": {
+    "model": "Claude Opus 5",
+    "interface": "Claude Web",
+    "reasoning": "high",
+    "protocol": "one new incognito chat per run; the run's full CSV attached in one message",
+    "tools": "none (forbidden by the prompt)",
+    "runs_per_classification": 10,
+    "prompts": [
+      "prompts/baseline_icd10.md",
+      "prompts/baseline_icd11.md"
+    ],
+    "run_date": "2026-11-03"
+  },
+  "scoring": {
+    "lookup_and_consistency_date": "2026-11-04",
+    "rule": "upper-case, truncate at the first dot, exact comparison with the adjudicated reference; NA scores no",
+    "statistics": "exact McNemar with Holm correction; paired percentile bootstrap, 500000 replicates; seed 42 + 100*run + len(endpoint) per run, 42 + 999 for the consensus"
+  }
+}

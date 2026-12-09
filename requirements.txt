@@ -1,0 +1,13 @@
+# Python 3.13 (original environment). Library versions of the original runs were not recorded.
+# Versions marked "verified" reproduced mcnemar_out/ exactly; the rest are unpinned.
+
+# Statistics (mcnemar_paired.py, build_mcnemar_excel.py)
+numpy==2.5.3        # verified
+openpyxl==3.1.5     # verified; also used by lib/ground_truth.py
+
+# Inference and lookup (icd-experiment.py, *-lookup.py)
+lmstudio            # LM Studio Python SDK (MedGemma)
+rapidfuzz
+requests
+urllib3
+tqdm

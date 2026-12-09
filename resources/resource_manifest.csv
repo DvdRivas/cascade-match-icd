@@ -1,0 +1,5 @@
+resource,file_or_endpoint,version,source,used_by,redistributed,sha256
+Orphanet ICD alignments (Orphadata product1),en_product1.json,alignments of 2026-06-23,https://sciences.orphadata.com/alignments/,cascade-match/icd10/icd-experiment.py; cascade-match/icd11/icd-experiment.py,no,not recorded
+WHO ICD-10 ClaML,icd102019en.xml,2019 (covid-expanded; 12771 classes),World Health Organization,cascade-match/icd10/icd-experiment.py; baseline-claude/icd10/icd10-lookup.py; cascade-match/icd10/icd10-lookup.py,no,not recorded
+WHO ICD-11 API (MMS),https://id.who.int/icd/release/11/2024-01/mms,release 2024-01; API-Version v2,https://icd.who.int/icdapi,cascade-match/icd11/icd-experiment.py; baseline-claude/icd11/icd11-lookup.py; cascade-match/icd11/icd11-lookup.py,n/a (online service),n/a
+WHO ICD-11/ICD-10 conversion tables,10To11MapToOneCategory.csv; 11To10MapToOneCategory.csv,release 2026-Jan,World Health Organization,construction of the reference labels (not used by the pipeline),no,not recorded

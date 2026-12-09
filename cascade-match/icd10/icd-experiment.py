@@ -41,7 +41,7 @@ from run_logger import RunLogger
 # ─────────────────────────────────────────────────────────────────────────────
 
 MODEL_NAME = "medgemma-27b-it"
-LMS_HOST = os.environ.get("LMS_HOST", "10.8.0.45:1234")
+LMS_HOST = os.environ.get("LMS_HOST", "localhost:1234")
 
 # temperature=0 is greedy decoding: the argmax token is taken and the random
 # generator is never consulted. Pinned here rather than inherited from the LM
