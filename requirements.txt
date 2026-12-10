@@ -1,13 +1,26 @@
-# Python 3.13 (original environment). Library versions of the original runs were not recorded.
-# Versions marked "verified" reproduced mcnemar_out/ exactly; the rest are unpinned.
+# Python 3.13. Built from the imports of every script in the repository
+# (16 files); everything else they import is in the standard library.
+# Versions tested on 10 December 2026 in a clean environment: all scripts import,
+# and verify_consistency.py, mcnemar_paired.py, build_mcnemar_excel.py and
+# complementary_analyses.py reproduce the archived results.
+# The library versions of the original runs (November 2026) were not recorded.
+# LM Studio itself is a separate application (see docs/reproduction.md).
 
-# Statistics (mcnemar_paired.py, build_mcnemar_excel.py)
-numpy==2.5.3        # verified
-openpyxl==3.1.5     # verified; also used by lib/ground_truth.py
+# Statistics: mcnemar_paired.py, complementary_analyses.py
+numpy==2.5.3
 
-# Inference and lookup (icd-experiment.py, *-lookup.py)
-lmstudio            # LM Studio Python SDK (MedGemma)
-rapidfuzz
-requests
-urllib3
-tqdm
+# Excel files: lib/ground_truth.py (ground_truth.xlsx), build_mcnemar_excel.py, check_icd11_release.py
+openpyxl==3.1.5
+
+# LM Studio SDK (MedGemma): lib/icd_common.py, cascade-match/*/icd-experiment.py
+lmstudio==1.5.0
+
+# Fuzzy matching: lib/icd_common.py, lib/icd10_index.py, complementary_analyses.py
+rapidfuzz==3.14.7
+
+# WHO ICD-11 API: cascade-match/icd11/icd-experiment.py, */icd11/icd11-lookup.py
+requests==2.34.2
+urllib3==2.7.0
+
+# Progress bars: cascade-match/*/icd-experiment.py, */icd1*/icd1*-lookup.py
+tqdm==4.70.1

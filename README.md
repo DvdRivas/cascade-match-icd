@@ -2,96 +2,172 @@
 
 Hybrid retrieval and LLM-based semantic selection for clinical diagnosis normalization to ICD-10 and ICD-11, with physician-adjudicated reference labels and repeated-run evaluation.
 
-This repository holds the code, reference labels, archived predictions and statistical outputs for the evaluation of **cascade-match** reported in the manuscript submitted to *Machine Learning and Knowledge Extraction* (MAKE, MDPI).
+This repository contains the implementation, reference labels, archived predictions, and statistical outputs of the cascade-match evaluation described in a manuscript being prepared for submission to *Machine Learning and Knowledge Extraction* (MAKE, MDPI).
 
-> **Status:** pre-release. Release tag and DOI will be added after the authors approve this version.
+**Status:** pre-release. The release tag and version-specific DOI will be added once the authors approve the reproducibility package.
 
-## What is evaluated
+## Study scope
 
-| | |
-|---|---|
-| Cases | 238 clinical cases from the *New England Journal of Medicine* (118 CPC, 114 ICM, 6 CPS), each ending in a single explicit final diagnosis |
-| Input | `diagnosis_en`: main diagnosis + cause + patient context, as stated in the source |
-| Reference | One ICD-10 and one ICD-11 code per case, assigned independently by several physicians and adjudicated on disagreement |
-| Methods | `baseline-claude` (Claude Opus 5, internal knowledge only) and `cascade-match` (MedGemma 27B + Orphanet + ICD catalogues) |
-| Design | 2 methods × 2 classifications × 10 runs = 40 run files, 9,520 archived predictions |
+The study evaluates the normalization of known clinical diagnoses to ICD-10 and ICD-11, not the generation of differential diagnoses. The unit of normalization is one identifiable principal focal condition. Etiology and clinical context are retained when relevant but are not coded separately unless they define the focal condition. Each method returns one code or abstains (`NA`).
 
-The 238 cases are the evaluation set. Cases used as few-shot examples in the cascade's disease-identification prompt (18) are excluded from it: the runs were executed on 255 cases, and the 17 of them that are prompt examples were removed afterwards, without new inference. `data/case_manifest.csv` lists every case with its inclusion status.
+## Study design
 
-## Methods in brief
+| Component | Description |
+| --- | --- |
+| Evaluation cases | 238 clinical cases from the *New England Journal of Medicine* (NEJM): 118 CPC, 114 ICM, and 6 CPS |
+| Few-shot examples | 18 cases used in MedGemma's disease-identification prompt |
+| Diagnosis input | `diagnosis_en`: main diagnosis, etiology, and patient context as stated in the source |
+| Reference labels | One ICD-10 and one ICD-11 code per evaluation case, assigned independently by physicians and adjudicated when disagreements occurred |
+| Methods | `baseline-claude` and `cascade-match` |
+| Experimental design | 2 methods × 2 classifications × 10 runs = 40 run files |
+| Evaluation records | 238 cases × 40 runs = 9,520 archived predictions |
 
-**cascade-match** (`cascade-match/icd10/`, `cascade-match/icd11/`): for each case, MedGemma first names the focal disease (`core_diagnosis`). The cascade then tries, in order: exact and fuzzy lookup in Orphanet's ICD alignments (with LLM validation of fuzzy hits and LLM disambiguation when a node maps to several codes), then the ICD catalogue (ICD-10 ClaML 2019 offline; ICD-11 WHO API `/search`, release 2024-01) with LLM selection among the candidates. If nothing is accepted, it abstains with `NA`.
+The [case manifest](data/case_manifest.csv) documents the 18 few-shot examples and the 238 evaluation cases, with their NEJM identifiers, article types, and source URLs. The adjudicated reference labels are stored in [`ground_truth.xlsx`](ground_truth.xlsx). Results were calculated from the archived predictions without additional inference.
 
-**baseline-claude** (`baseline-claude/icd10/`, `baseline-claude/icd11/`): Claude Opus 5 in Claude Web, reasoning set to *high*, assigns one code per case from internal knowledge, or `NA`. Prompts are in `prompts/`.
+## Methods
 
-Both methods are scored by the same deterministic lookup scripts (`*-lookup.py`), which add the official title and the `consistency` verdict against `ground_truth.xlsx`.
+### Cascade-match
 
-## Scoring
+Cascade-match combines MedGemma 27B with terminology retrieval and semantic selection. Its main steps are:
 
-- Predictions and references are compared at **category level**: upper-cased and truncated at the first dot (`C22.0` → `C22`, `5A11.2` → `5A11`).
-- `NA` is an **abstention**, not an exclusion: the case stays in the denominator and counts as a failure end-to-end.
-- **Coverage** = emitted / eligible; **selective accuracy** = correct / emitted; **end-to-end accuracy** = correct / eligible = coverage × selective.
-- Paired comparisons use the exact McNemar test with Holm correction and a paired bootstrap 95% CI (500,000 replicates, fixed seeds), per run and on the majority-vote consensus.
+1. **Disease identification:** MedGemma identifies the focal condition (`core_diagnosis`).
+2. **Orphanet retrieval:** exact and fuzzy matching against ICD alignments. Fuzzy matches are validated by the LLM; ambiguous mappings are resolved through semantic disambiguation.
+3. **ICD catalogue retrieval:** if the Orphanet stage does not resolve the case, candidates are retrieved from the corresponding ICD catalogue and evaluated by the LLM.
+4. **Output:** return the selected code or `NA` when no candidate is accepted.
 
-## Results (pooled over 10 runs, n = 238)
+The terminology resources are Orphanet alignments dated 23 June 2026, WHO ICD-10 ClaML 2019, and the WHO ICD-11 MMS 2024-01 API (API version v2). The fuzzy matching threshold is `token_sort_ratio >= 85`; catalogue retrieval uses up to 10 ICD-10 candidates or 5 ICD-11 search candidates per query.
 
-| Arm | Coverage % | Selective % | End-to-end % |
-|---|---|---|---|
-| baseline-claude ICD-10 | 99.66 | 79.60 | 79.33 |
-| baseline-claude ICD-11 | 51.01 | 62.85 | 32.06 |
-| cascade-match ICD-10 | 82.98 | 89.47 | 74.24 |
-| cascade-match ICD-11 | 90.71 | 97.04 | 88.03 |
+MedGemma runs locally through LM Studio using `medgemma-27b-it` (GGUF Q4_K_XL), temperature 0, and requested seed 42. Per-diagnosis caches are cleared at the start of each run to prevent prediction reuse through those caches. This does not guarantee statistical independence or determinism.
 
-Full results: `mcnemar_four_comparisons.xlsx` and `mcnemar_out/`.
+### Baseline (Claude)
+
+Claude Opus 5 was evaluated through Claude Web with reasoning set to *high*. The prompt requested one code or `NA` using internal knowledge only, without external tools. Each run used a new incognito chat with the full CSV attached.
+
+The input CSV included `core_diagnosis` generated by MedGemma. It could not be verified whether Claude used that field. The comparison evaluates the overall performance of the two systems; it does not isolate the effect of retrieval.
+
+See [`prompts/`](prompts/), [`environment/model_config.json`](environment/model_config.json), and [`resources/resource_manifest.csv`](resources/resource_manifest.csv) for implementation details.
+
+## Scoring and evaluation metrics
+
+Predictions are compared with the adjudicated references using the deterministic rule implemented in [`lib/ground_truth.py`](lib/ground_truth.py):
+
+- Strip leading and trailing whitespace, convert code strings to uppercase, and retain the segment preceding the first dot (or the entire string if no dot is present).
+- Compare the normalized prediction with the normalized reference. For example, `C22.0` is compared as `C22`.
+- Treat `NA` as an abstention and an end-to-end failure.
+
+This is an operational string-normalization rule for the study, not a general ICD parser or a complete validation of ICD coding syntax. Official-title lookup is descriptive and does not determine agreement. The medical reference was checked using WHO conversion tables from release 2026-01; the ICD-11 retrieval pipeline uses MMS 2024-01.
+
+| Metric | Definition |
+| --- | --- |
+| Coverage | Number of codes emitted / number of evaluation records |
+| Selective accuracy | Number of concordant codes / number of codes emitted |
+| End-to-end accuracy | Number of concordant codes / number of evaluation records |
+
+End-to-end accuracy equals coverage multiplied by selective accuracy when at least one code is emitted. Abstentions remain in the end-to-end and coverage denominators.
+
+## Statistical analysis
+
+The analysis compares four pairs: baseline versus cascade-match for ICD-10 and ICD-11, and ICD-10 versus ICD-11 within each method. Comparisons use paired binary coverage and end-to-end agreement outcomes on the same clinical cases.
+
+- Exact McNemar tests for matched run indices, with Holm adjustment across the four contrasts within each run and separately for each endpoint (80 tests in total).
+- Paired percentile bootstrap 95% confidence intervals using 500,000 replicates and fixed seeds.
+- Majority aggregation of binary coverage and agreement outcomes, separately, for each case across the ten runs (8 tests). Ties are treated as failures. No voting is performed to select an ICD code.
+- A descriptive grid of all 10 × 10 run pairings for each of the four contrasts (400 run pairings).
+
+The statistical implementation is in [`mcnemar_paired.py`](mcnemar_paired.py), which reads the archived verdicts and predictions. The Excel report is generated by [`build_mcnemar_excel.py`](build_mcnemar_excel.py).
+
+## Results
+
+The following metrics are pooled across the ten runs of each experimental arm (238 unique cases; 2,380 evaluation records per arm).
+
+| Method | Classification | Coverage (%) | Selective accuracy (%) | End-to-end accuracy (%) |
+| --- | --- | ---: | ---: | ---: |
+| Baseline | ICD-10 | 99.66 | 79.60 | 79.33 |
+| Cascade-match | ICD-10 | 82.98 | 89.47 | 74.24 |
+| Baseline | ICD-11 | 51.01 | 62.85 | 32.06 |
+| Cascade-match | ICD-11 | 90.71 | 97.04 | 88.03 |
+
+Pooled selective accuracy divides the total number of concordant assignments by the total number of codes emitted across the ten runs. It may differ from the unweighted per-run mean. The table is descriptive; paired statistical results are provided separately.
+
+Full outputs: [`mcnemar_four_comparisons.xlsx`](mcnemar_four_comparisons.xlsx) and [`mcnemar_out/`](mcnemar_out/).
 
 ## Repository layout
 
 ```text
 cascade-match-icd/
-├── README.md, LICENSE, CITATION.cff, requirements.txt, .gitignore
-├── ground_truth.xlsx            # 238 adjudicated references (read by lib/ground_truth.py)
+├── README.md
+├── LICENSE
+├── requirements.txt
+├── ground_truth.xlsx
 ├── baseline-claude/
-│   ├── icd10/                   # icd10-lookup.py + run1..run10.csv
-│   └── icd11/                   # icd11-lookup.py + run1..run10.csv
+│   ├── icd10/                 # archived runs and lookup
+│   └── icd11/                 # archived runs
 ├── cascade-match/
-│   ├── icd10/                   # icd-experiment.py, icd10-lookup.py + run1..run10.csv
-│   └── icd11/                   # icd-experiment.py, icd11-lookup.py + run1..run10.csv
-├── lib/                         # shared code: prompts, normalization, ground truth, ICD-10 index
-├── mcnemar_paired.py            # statistics -> mcnemar_out/
-├── build_mcnemar_excel.py       # mcnemar_out/ -> mcnemar_four_comparisons.xlsx
-├── mcnemar_out/                 # per-run, consensus, paired and discordant tables
+│   ├── icd10/                 # inference, lookup, and archived runs
+│   └── icd11/                 # inference, lookup, and archived runs
+├── lib/                       # shared utilities and agreement scoring
+├── mcnemar_paired.py           # statistical analysis
+├── build_mcnemar_excel.py      # Excel report generation
+├── mcnemar_out/                # archived statistical outputs
 ├── mcnemar_four_comparisons.xlsx
-├── validacion_codigos_E.csv     # audit: codes containing "E" kept as text, checked against WHO
-├── data/                        # case manifest and data notes
-├── prompts/                     # full prompts of both methods
-├── resources/                   # terminology resources: versions and sources
-├── environment/                 # model and runtime configuration
-└── docs/                        # data dictionary and reproduction guide
+├── data/                      # case manifest and data notes
+├── prompts/                   # prompts used by both methods
+├── resources/                 # terminology resource manifest
+├── environment/               # model and runtime configuration
+├── figures/                   # manuscript figures (planned addition)
+│   ├── figure_1.png            # preprocessing
+│   ├── figure_2.png            # ICD code assignment (cascade-match)
+│   └── figure_3.png            # reverse lookup and evaluation
+└── docs/                      # reproduction guide and data dictionary
 ```
 
-The run files sit next to the scripts that write them, and `ground_truth.xlsx` sits at the root: the scripts locate both by these relative positions.
+The `figures/` directory is planned for the three final manuscript figures. The filenames shown above are proposed; the layout will be updated to match the actual files before release.
 
-## Quick start
+The run files are located in their respective method/classification directories. Keep `ground_truth.xlsx` at the repository root because the scoring module uses these relative paths.
+
+## Quick start: reproduce the statistical results
+
+Use Python 3.13. From a new clone or a working copy of the repository:
 
 ```bash
-python -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-python mcnemar_paired.py          # recomputes mcnemar_out/ from the 40 archived runs
-python build_mcnemar_excel.py     # rebuilds mcnemar_four_comparisons.xlsx
+git clone https://github.com/DvdRivas/cascade-match-icd.git
+cd cascade-match-icd
+python -m venv .venv
 ```
 
-See `docs/reproduction.md` for validation steps and for re-running inference.
+Activate the virtual environment (Linux/macOS: `source .venv/bin/activate`; Windows PowerShell: `.\.venv\Scripts\Activate.ps1`). Then run:
 
-## Reproducibility limits
+```bash
+pip install -r requirements.txt
+python mcnemar_paired.py
+python build_mcnemar_excel.py
+```
 
-- Recomputing the metrics from the archived predictions is exact.
-- Re-running inference is not guaranteed to reproduce the same predictions. The baseline ran in Claude Web, whose model version may no longer be available, and conversations were not kept. The cascade runs at temperature 0, but the inference engine is not fully deterministic (3–4 unstable cases per arm).
-- The baseline CSV given to Claude included the `core_diagnosis` column produced by the cascade's step 0.
+These scripts regenerate `mcnemar_out/` and `mcnemar_four_comparisons.xlsx` from the archived runs. They overwrite their outputs; preserve an untouched copy of the original results for comparison. No LLM, GPU, or WHO API credentials are required for this statistical recomputation.
 
-## Data availability
+See [`docs/reproduction.md`](docs/reproduction.md) for detailed instructions and [`docs/data_dictionary.md`](docs/data_dictionary.md) for field definitions.
 
-`clinical_summary` and `diagnosis_en` are derived from NEJM articles. Check the redistribution terms before reusing them. Orphanet, ICD-10 ClaML and the WHO ICD-11 API are third-party resources under their own terms and are not redistributed here (see `resources/resource_manifest.csv`). The MIT license covers the code only.
+## Reproducibility and limitations
+
+Two levels of reproducibility are distinguished:
+
+- **Recomputation from archived predictions:** the scripts read the stored `consistency` verdicts. Counts and exact McNemar tests can be recomputed from these data; numerical reproduction of bootstrap intervals also depends on software versions, seeds, and implementation. Verification of the scoring step requires recomputing the verdicts against `ground_truth.xlsx` using `lib/ground_truth.py`.
+- **New inference:** rerunning cascade-match requires MedGemma, LM Studio, the terminology resources, and WHO API credentials for ICD-11. Identical outputs are not guaranteed. The baseline was run in Claude Web; the original conversations were not archived and the same model version may no longer be accessible. A new baseline run would constitute a new experiment.
+
+At the pre-release stage, the baseline ICD-11 lookup procedure documented in the reproduction guide must still be completed or corrected before it can be executed as described.
+
+## Data availability and licensing
+
+The repository includes the case manifest, adjudicated ICD reference labels, archived runs, and statistical outputs. Clinical summaries and diagnostic descriptions were prepared by the authors based on NEJM publications, each individually referenced by its DOI URL in [`data/case_manifest.csv`](data/case_manifest.csv). The manifest documents the 238 evaluation cases and 18 few-shot examples.
+
+Clarification has been requested from NEJM regarding the applicable terms for academic research use and public distribution of the derived materials. A response is pending. The final release and Zenodo deposit will include only materials whose distribution is consistent with the applicable rights and terms. This pre-release does not grant permission to reuse third-party content.
+
+Orphanet and WHO terminology resources are subject to their respective terms and are not redistributed with the code. Their versions and sources are documented in [`resources/resource_manifest.csv`](resources/resource_manifest.csv).
+
+## Citation
+
+The manuscript and reproducibility package are in preparation. Until a versioned release is available, identify the repository and exact commit when referring to the software. A formal citation and a version-specific DOI are planned for the approved release through Zenodo.
 
 ## License
 
-Code: MIT (see `LICENSE`).
+The MIT license applies exclusively to the source code developed for this project (see [`LICENSE`](LICENSE)). Clinical summaries and diagnostic descriptions were prepared by the authors based on NEJM publications, individually referenced in [`data/case_manifest.csv`](data/case_manifest.csv). The MIT license does not extend to the original publications or third-party resources, which remain subject to their respective terms of use, nor does it authorize the reuse of the clinical data.
